@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Register</title>
+    <link rel="stylesheet" href="/stylesheets/style.css">
+</head>
+<body>
+    <%- include('../partials/navbar') %>
+    <div class="container">
+        <h1>Register</h1>
+        <form action="/register" method="POST">
+            <div>
+                <label>Username:</label>
+                <input type="text" name="username" required>
+            </div>
+            <div>
+                <label>Password:</label>
+                <input type="password" name="password" required>
+            </div>
+            <div>
+                <label>Are you a buyer?</label>
+                <select name="isBuyer">
+                    <option value="true">Yes</option>
+                    <option value="false">No</option>
+                </select>
+            </div>
+            <div>
+                <label>Age:</label>
+                <input type="number" name="age">
+            </div>
+            <div>
+                <label>Phone Number:</label>
+                <input type="text" name="phoneNumber">
+            </div>
+            <div>
+                <label>Favorite Color:</label>
+                <input type="text" name="favColor">
+            </div>
+            <button class="btn" type="submit">Register</button>
+        </form>
+    </div>
+</body>
+</html>

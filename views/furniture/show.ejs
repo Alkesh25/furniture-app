@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title><%= furniture.furnitureName %></title>
+    <link rel="stylesheet" href="/stylesheets/style.css">
+</head>
+<body>
+    <%- include('../partials/navbar') %>
+    <div class="container">
+        <h1><%= furniture.furnitureName %></h1>
+        <img src="<%= furniture.image %>" alt="<%= furniture.furnitureName %>" style="max-width: 400px;">
+        <p>Price: $<%= furniture.price %></p>
+        <p>Created: <%= furniture.createdAt.toDateString() %></p>
+
+        <h3>Edit Details</h3>
+        <form action="/furniture/<%= furniture._id %>?_method=PUT" method="POST">
+            <div>
+                <label>Furniture Name (Cannot be changed):</label>
+                <input type="text" value="<%= furniture.furnitureName %>" disabled>
+            </div>
+            <div>
+                <label>Price:</label>
+                <input type="number" name="price" value="<%= furniture.price %>" required>
+            </div>
+            <div>
+                <label>Image URL:</label>
+                <input type="text" name="image" value="<%= furniture.image %>" required>
+            </div>
+            <button class="btn" type="submit">Update</button>
+        </form>
+
+        <form action="/furniture/<%= furniture._id %>/delete" method="POST" style="margin-top: 20px;">
+            <button class="btn btn-danger" type="submit">Delete Furniture</button>
+        </form>
+    </div>
+</body>
+</html>

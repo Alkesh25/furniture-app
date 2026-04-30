@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>All Furniture</title>
+    <link rel="stylesheet" href="/stylesheets/style.css">
+</head>
+<body>
+    <%- include('../partials/navbar') %>
+    <div class="container">
+        <h1>All Furniture</h1>
+        <div class="furniture-list">
+            <% furnitures.forEach(f => { %>
+                <div class="card">
+                    <img src="<%= f.image %>" alt="<%= f.furnitureName %>">
+                    <h3><%= f.furnitureName %></h3>
+                    <p>Price: $<%= f.price %></p>
+                    <a href="/furniture/<%= f._id %>" class="btn">View</a>
+                </div>
+            <% }) %>
+        </div>
+    </div>
+</body>
+</html>

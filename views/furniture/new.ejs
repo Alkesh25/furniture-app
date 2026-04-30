@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>New Furniture</title>
+    <link rel="stylesheet" href="/stylesheets/style.css">
+</head>
+<body>
+    <%- include('../partials/navbar') %>
+    <div class="container">
+        <h1>Create New Furniture</h1>
+        <form action="/furniture" method="POST">
+            <div>
+                <label>Furniture Name:</label>
+                <input type="text" name="furnitureName" required>
+            </div>
+            <div>
+                <label>Price:</label>
+                <input type="number" name="price" required>
+            </div>
+            <div>
+                <label>Image URL:</label>
+                <input type="text" name="image" required>
+            </div>
+            <button class="btn" type="submit">Add Furniture</button>
+        </form>
+    </div>
+</body>
+</html>
